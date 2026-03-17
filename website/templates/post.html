@@ -1,0 +1,27 @@
+{% extends "home.html" %}
+
+{% block content %}
+
+<div class="container">
+  <h1 class="my-4">
+    Category - <span class="text-warning">{{ category }}</span>
+  </h1>
+
+  <div class="row">
+    <div class="col-md-8 blog-main">
+      {% if articles %}
+        {% for article in articles %}
+          <div class="blog-post mb-4">
+            <h2 class="blog-post-title"><a href="article/{{article.slug}}">{{ article.title }}</a></h2>
+            <p class="blog-post-meta">{{ article.updated_at }} <a href="#">Mark <b>K.P.S</b></a></p>
+            <p>{{ article.short_description }}</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No articles found in this category.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
